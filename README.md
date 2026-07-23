@@ -25,6 +25,10 @@ todo-prototype/
 - [Node.js](https://nodejs.org) 20+
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
+Starting from a fresh machine with only Python and VS Code? See
+[INSTALL.md](INSTALL.md) for step-by-step setup on macOS, Windows (WSL2), and
+Linux.
+
 ## Running it
 
 Run the two halves in separate terminals.
