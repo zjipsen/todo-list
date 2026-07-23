@@ -1,0 +1,75 @@
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.add-form input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+button {
+  padding: 8px 14px;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+button[type='submit'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.error {
+  color: #d64550;
+  margin-bottom: 16px;
+}
+
+table.tasks {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.tasks th,
+table.tasks td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+table.tasks th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+tr.done td:nth-child(2) {
+  text-decoration: line-through;
+  color: var(--text);
+}
+
+tr.done {
+  background: var(--row-done);
+}
+
+td.empty {
+  text-align: center;
+  color: var(--text);
+  padding: 24px;
+}
