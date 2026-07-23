@@ -6,7 +6,8 @@ prototypes, not a production app.
 
 ## Stack
 
-- **Frontend** — React + TypeScript, built with [Vite](https://vite.dev)
+- **Frontend** — React + TypeScript, built with [Vite](https://vite.dev), using
+  the [Mantine](https://mantine.dev) component library
 - **Backend** — [Flask](https://flask.palletsprojects.com) REST API
 - **Database** — SQLite via [SQLAlchemy](https://www.sqlalchemy.org) (a single
   `backend/app.db` file, created automatically on first run)

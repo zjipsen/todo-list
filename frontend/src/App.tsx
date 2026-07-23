@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react'
+import {
+  ActionIcon,
+  Alert,
+  Button,
+  Checkbox,
+  Container,
+  Group,
+  Table,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core'
 import { createTask, deleteTask, listTasks, setTaskDone, type Task } from './api'
-import './App.css'
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -45,62 +56,78 @@ function App() {
   }
 
   return (
-    <main className="container">
-      <h1>Tasks</h1>
+    <Container size="sm" py="xl">
+      <Title order={1} mb="lg">
+        Tasks
+      </Title>
 
-      <form className="add-form" onSubmit={handleAdd}>
-        <input
-          type="text"
-          value={newTitle}
-          placeholder="What needs doing?"
-          onChange={(e) => setNewTitle(e.target.value)}
-          aria-label="New task title"
-        />
-        <button type="submit">Add task</button>
+      <form onSubmit={handleAdd}>
+        <Group mb="lg" align="flex-end">
+          <TextInput
+            style={{ flex: 1 }}
+            label="New task"
+            placeholder="What needs doing?"
+            value={newTitle}
+            onChange={(e) => setNewTitle(e.currentTarget.value)}
+          />
+          <Button type="submit">Add task</Button>
+        </Group>
       </form>
 
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <Alert color="red" mb="md" withCloseButton onClose={() => setError(null)}>
+          {error}
+        </Alert>
+      )}
 
-      <table className="tasks">
-        <thead>
-          <tr>
-            <th>Done</th>
-            <th>Task</th>
-            <th>Created</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
+      <Table highlightOnHover verticalSpacing="sm">
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th w={60}>Done</Table.Th>
+            <Table.Th>Task</Table.Th>
+            <Table.Th>Created</Table.Th>
+            <Table.Th w={80} />
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
           {tasks.length === 0 ? (
-            <tr>
-              <td colSpan={4} className="empty">
-                No tasks yet — add one above.
-              </td>
-            </tr>
+            <Table.Tr>
+              <Table.Td colSpan={4}>
+                <Text c="dimmed" ta="center" py="md">
+                  No tasks yet — add one above.
+                </Text>
+              </Table.Td>
+            </Table.Tr>
           ) : (
             tasks.map((task) => (
-              <tr key={task.id} className={task.done ? 'done' : undefined}>
-                <td>
-                  <input
-                    type="checkbox"
+              <Table.Tr key={task.id}>
+                <Table.Td>
+                  <Checkbox
                     checked={task.done}
                     onChange={() => handleToggle(task)}
                     aria-label={`Mark "${task.title}" as ${task.done ? 'not done' : 'done'}`}
                   />
-                </td>
-                <td>{task.title}</td>
-                <td>{new Date(task.created_at).toLocaleString()}</td>
-                <td>
-                  <button type="button" onClick={() => handleDelete(task.id)}>
-                    Delete
-                  </button>
-                </td>
-              </tr>
+                </Table.Td>
+                <Table.Td td={task.done ? 'line-through' : undefined} c={task.done ? 'dimmed' : undefined}>
+                  {task.title}
+                </Table.Td>
+                <Table.Td c="dimmed">{new Date(task.created_at).toLocaleString()}</Table.Td>
+                <Table.Td>
+                  <ActionIcon
+                    variant="subtle"
+                    color="red"
+                    onClick={() => handleDelete(task.id)}
+                    aria-label={`Delete "${task.title}"`}
+                  >
+                    ✕
+                  </ActionIcon>
+                </Table.Td>
+              </Table.Tr>
             ))
           )}
-        </tbody>
-      </table>
-    </main>
+        </Table.Tbody>
+      </Table>
+    </Container>
   )
 }
 
