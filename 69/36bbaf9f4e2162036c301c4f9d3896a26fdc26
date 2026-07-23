@@ -1,0 +1,21 @@
+frontend/package-lock.json
+  s_f60c24462fe479::t_3dc8ede313904c 11-12,22-24,63-142,826,868-899,904,917-922,956-964,1355-1480,1502-1580,1631-1671,1693-1708,1731-1780
+frontend/package.json
+  s_f60c24462fe479::t_5da5a0d2bc0f2a 13-14,24-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "6936bbaf9f4e2162036c301c4f9d3896a26fdc26",
+  "prompts": {},
+  "sessions": {
+    "s_f60c24462fe479": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "202e300f-69b5-4727-b1ca-4587de9a1da1",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Zana Jipsen <zjipsen@gmail.com>"
+    }
+  }
+}
