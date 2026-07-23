@@ -1,0 +1,21 @@
+backend/uv.lock
+  s_f60c24462fe479::t_a258ab0eceac88 133-141,226-268,320-324,332-334
+frontend/package-lock.json
+  s_f60c24462fe479::t_d56675f1490eec 17-19,24,30-75,165-171,857-956,968-1000,1031-1047,1074-1244,1255-1264,1274-1287,1308-1317,1334-1381,1424-1460,1734-1764,1784-1797,1847-1853,2029-2044,2066-2073,2153-2166,2207-2213,2224-2250,2292-2308,2326-2335,2505-2643
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "1b71cd2a8defa6be7b3f43f1e20a6af0b3922280",
+  "prompts": {},
+  "sessions": {
+    "s_f60c24462fe479": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "202e300f-69b5-4727-b1ca-4587de9a1da1",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Zana Jipsen <zjipsen@gmail.com>"
+    }
+  }
+}
