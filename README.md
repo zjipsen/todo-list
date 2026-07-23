@@ -29,12 +29,12 @@ todo-prototype/
 
 Run the two halves in separate terminals.
 
-### Backend (port 5000)
+### Backend (port 8000)
 
 ```bash
 cd backend
 uv sync                 # create .venv and install dependencies
-uv run flask --app app run --port 5000
+uv run flask --app app run --port 8000
 ```
 
 The SQLite file `backend/app.db` is created on first run.
@@ -48,7 +48,11 @@ npm run dev
 ```
 
 Open http://localhost:5173. The Vite dev server proxies `/api` requests to the
-backend on port 5000, so there is no backend URL hardcoded in the frontend.
+backend on port 8000, so there is no backend URL hardcoded in the frontend.
+
+> Port 8000 is the default because 5000 is commonly already in use (e.g. macOS
+> AirPlay, or other local services). If 8000 is taken too, change it in both
+> `backend/app.py` and the proxy target in `frontend/vite.config.ts`.
 
 ## API
 
