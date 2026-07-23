@@ -13,6 +13,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!response.ok) {
     throw new Error(`${init?.method ?? 'GET'} ${path} failed: ${response.status}`)
   }
+  // 204 No Content (e.g. DELETE) has an empty body — there's nothing to parse.
+  if (response.status === 204) {
+    return undefined as T
+  }
   return response.json() as Promise<T>
 }
 
