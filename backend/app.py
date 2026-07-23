@@ -6,9 +6,9 @@ from flask_cors import CORS
 from models import Task, db
 
 
-def create_app():
+def create_app(database_uri: str | None = None):
     app = Flask(__name__)
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_uri or os.environ.get(
         "DATABASE_URL", "sqlite:///app.db"
     )
 
@@ -68,8 +68,5 @@ def create_app():
     return app
 
 
-app = create_app()
-
-
 if __name__ == "__main__":
-    app.run(port=8000, debug=True)
+    create_app().run(port=8000, debug=True)

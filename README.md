@@ -10,7 +10,7 @@ prototypes, not a production app.
   the [Mantine](https://mantine.dev) component library
 - **Backend** — [Flask](https://flask.palletsprojects.com) REST API
 - **Database** — SQLite via [SQLAlchemy](https://www.sqlalchemy.org) (a single
-  `backend/app.db` file, created automatically on first run)
+  `backend/instance/app.db` file, created automatically on first run)
 - **Python tooling** — [uv](https://docs.astral.sh/uv/) manages the backend
   virtualenv and dependencies
 
@@ -41,7 +41,8 @@ uv sync                 # create .venv and install dependencies
 uv run flask --app app run --port 8000
 ```
 
-The SQLite file `backend/app.db` is created on first run.
+The SQLite file is created on first run at `backend/instance/app.db` (Flask
+resolves the relative SQLite path to its instance folder). It's gitignored.
 
 ### Frontend (port 5173)
 
@@ -57,6 +58,20 @@ backend on port 8000, so there is no backend URL hardcoded in the frontend.
 > Port 8000 is the default because 5000 is commonly already in use (e.g. macOS
 > AirPlay, or other local services). If 8000 is taken too, change it in both
 > `backend/app.py` and the proxy target in `frontend/vite.config.ts`.
+
+## Tests
+
+```bash
+# Backend — pytest (Flask test client against an isolated temp DB per test)
+cd backend && uv run pytest
+
+# Frontend — Vitest smoke tests (React Testing Library + happy-dom)
+cd frontend && npm test
+```
+
+The backend suite covers the full task API (create/list/toggle/edit/delete plus
+validation and 404s). The frontend has a few component smoke tests — the UI is
+expected to change often, so these deliberately stay light rather than exhaustive.
 
 ## API
 

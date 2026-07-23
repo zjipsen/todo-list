@@ -10,8 +10,9 @@ this as a clean, standalone project.
 
 - **frontend/** — React + TypeScript (Vite), using the [Mantine](https://mantine.dev)
   component library. A single page: a task table plus an add-task form.
-- **backend/** — Flask REST API. SQLite via SQLAlchemy (`backend/app.db`, created
-  automatically, gitignored).
+- **backend/** — Flask REST API. SQLite via SQLAlchemy (`backend/instance/app.db`,
+  created automatically, gitignored — Flask resolves the relative SQLite path to
+  its instance folder).
 
 The frontend talks to the backend only through `/api/*`, which the Vite dev
 server proxies to the backend. There is no hardcoded backend URL in the frontend.
@@ -32,7 +33,17 @@ cd frontend && npm run build
 
 # Frontend lint
 cd frontend && npm run lint
+
+# Tests
+cd backend && uv run pytest          # backend: pytest (isolated temp DB per test)
+cd frontend && npm test              # frontend: Vitest smoke tests
 ```
+
+Test layout: backend tests live in `backend/tests/` (a `client` fixture in
+`conftest.py` gives each test a fresh temp-DB Flask test client). Frontend tests
+are `*.test.tsx` next to the code, run under Vitest + happy-dom; `src/test/`
+holds the setup file and a `renderWithMantine` helper (components must render
+inside a `MantineProvider`). Test files are excluded from the `tsc` build.
 
 Ports: backend **8000**, frontend **5173**. Port 5000 is intentionally avoided
 (commonly taken by macOS AirPlay and other local services).
