@@ -1,0 +1,45 @@
+frontend/README.md
+  s_f60c24462fe479::t_2a83ec494e64eb 1-32
+frontend/tsconfig.node.json
+  s_f60c24462fe479::t_f7b3ce5b8b1ff3 1-23
+frontend/package.json
+  s_f60c24462fe479::t_a7971ac95d4dea 1-25
+backend/uv.lock
+  s_f60c24462fe479::t_e7eb02f9a99ee8 1-294
+frontend/.gitignore
+  s_f60c24462fe479::t_5bc13cbade7cac 1-24
+frontend/tsconfig.json
+  s_f60c24462fe479::t_5a4c0353be26d1 1-7
+frontend/src/assets/vite.svg
+  s_f60c24462fe479::t_d26da85f0942b5 1
+frontend/package-lock.json
+  s_f60c24462fe479::t_7b1f4e191e3d99 1-1419
+frontend/src/main.tsx
+  s_f60c24462fe479::t_a2c5ef11e19e91 1-10
+frontend/src/assets/react.svg
+  s_f60c24462fe479::t_fd8431e9e0ce98 1
+frontend/tsconfig.app.json
+  s_f60c24462fe479::t_5bf0c1560278e3 1-26
+frontend/public/favicon.svg
+  s_f60c24462fe479::t_c2465ed0bee13f 1
+frontend/.oxlintrc.json
+  s_f60c24462fe479::t_09c083e5dc6ffe 1-8
+frontend/public/icons.svg
+  s_f60c24462fe479::t_31cd386543c7bc 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "8b37a84b3165373a765b282da42ae0c33c5de43a",
+  "prompts": {},
+  "sessions": {
+    "s_f60c24462fe479": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "202e300f-69b5-4727-b1ca-4587de9a1da1",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Zana Jipsen <zana.jipsen@vanta.com>"
+    }
+  }
+}
